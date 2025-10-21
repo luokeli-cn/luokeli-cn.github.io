@@ -1,1 +1,28 @@
-index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>复制内容</title>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 获取要复制的内容（URL中的参数）
+        const urlParams = new URLSearchParams(window.location.search);
+        const textToCopy = urlParams.get('text');
+
+        if (textToCopy) {
+            // 复制到剪切板
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    alert('内容已复制到剪切板！');
+                })
+                .catch(() => {
+                    alert('复制失败，请手动复制！');
+                });
+        }
+    });
+</script>
+</head>
+<body>
+<h1>正在复制内容...</h1>
+</body>
+</html>
